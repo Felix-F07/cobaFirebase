@@ -60,4 +60,23 @@ class MainActivity : AppCompatActivity() {
                 )
             }
     }
+
+    fun readData(db: FirebaseFirestore){
+        db.collection("tbProvinsi").get()
+            .addOnSuccessListener {
+                result ->
+                dataProvinsi.clear()
+                for (item in result){
+                    val itemdata = dtProvinsi(
+                        item.data["provinsi"].toString(),
+                        item.data["ibukota"].toString()
+                    )
+                    dataProvinsi.add(itemdata)
+                }
+                lvAdapter.notifyDataSetChanged()
+            }
+            .addOnFailureListener {
+                Log.d("Firebase", it.message.toString())
+            }
+    }
 }
