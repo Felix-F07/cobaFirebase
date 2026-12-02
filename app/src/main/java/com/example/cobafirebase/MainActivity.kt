@@ -37,7 +37,13 @@ class MainActivity : AppCompatActivity() {
         )
         binding.lvData.adapter = lvAdapter
 
-
+        binding.btSimpan.setOnClickListener {
+            tambahData(
+                db,
+                binding.etProvinsi.text.toString(),
+                binding.etIbukota.text.toString()
+            )
+        }
     }
 
     fun tambahData(db: FirebaseFirestore, provinsi: String, ibukota: String) {
