@@ -26,8 +26,14 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-
         val db = Firebase.firestore
+
+        lvAdapter = ArrayAdapter<dtProvinsi> (
+            this,
+            android.R.layout.simple_list_item_1,
+            dataProvinsi
+        )
+        binding.lvData.adapter = lvAdapter
 
 
     }
