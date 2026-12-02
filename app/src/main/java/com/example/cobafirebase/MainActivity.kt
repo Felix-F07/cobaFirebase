@@ -31,10 +31,12 @@ class MainActivity : AppCompatActivity() {
         }
         val db = Firebase.firestore
 
-        lvAdapter = ArrayAdapter<dtProvinsi> (
+        lvAdapter = SimpleAdapter (
             this,
-            android.R.layout.simple_list_item_1,
-            dataProvinsi
+            dataProvinsi,
+            android.R.layout.simple_list_item_2,
+            arrayOf<String>("Pro", "Ibu"),
+            intArrayOf(android.R.id.text1, android.R.id.text2)
         )
         binding.lvData.adapter = lvAdapter
 
