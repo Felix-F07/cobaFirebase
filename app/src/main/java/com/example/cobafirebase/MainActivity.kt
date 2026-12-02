@@ -43,6 +43,7 @@ class MainActivity : AppCompatActivity() {
                 binding.etProvinsi.text.toString(),
                 binding.etIbukota.text.toString()
             )
+            readData(db)
         }
     }
 
