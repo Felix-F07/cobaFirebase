@@ -1,6 +1,7 @@
 package com.example.cobafirebase
 
 import android.os.Bundle
+import android.util.Log
 import android.widget.ArrayAdapter
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -8,6 +9,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.cobafirebase.databinding.ActivityMainBinding
 import com.google.firebase.Firebase
+import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.firestore
 
 class MainActivity : AppCompatActivity() {
@@ -36,5 +38,20 @@ class MainActivity : AppCompatActivity() {
         binding.lvData.adapter = lvAdapter
 
 
+    }
+
+    fun tambahData(db: FirebaseFirestore, provinsi: String, ibukota: String) {
+        val dataBaru = dtProvinsi(provinsi,ibukota)
+        db.collection("tbProvinsi")
+            .add(dataBaru)
+            .addOnSuccessListener {
+                binding.etProvinsi.setText("")
+                binding.etIbukota.setText("")
+                Log.d("Firebase", dataBaru.provinsi + "Berhasil ditambahkan")
+            }
+            .addOnFailureListener {
+                Log.d("Firebase",  it.message.toString()
+                )
+            }
     }
 }
