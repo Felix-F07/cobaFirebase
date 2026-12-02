@@ -40,13 +40,14 @@ class MainActivity : AppCompatActivity() {
         )
         binding.lvData.adapter = lvAdapter
 
+        readData(db)
+
         binding.btSimpan.setOnClickListener {
             tambahData(
                 db,
                 binding.etProvinsi.text.toString(),
                 binding.etIbukota.text.toString()
             )
-            readData(db)
         }
 
         binding.lvData.setOnItemLongClickListener { parent, view, position, id ->
@@ -68,18 +69,19 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun tambahData(db: FirebaseFirestore, provinsi: String, ibukota: String) {
-        val dataBaru = dtProvinsi(provinsi,ibukota)
+        val dataBaru = dtProvinsi(provinsi, ibukota)
+
         db.collection("tbProvinsi")
             .document(dataBaru.provinsi)
             .set(dataBaru)
             .addOnSuccessListener {
                 binding.etProvinsi.setText("")
                 binding.etIbukota.setText("")
-                Log.d("Firebase", dataBaru.provinsi + "Berhasil ditambahkan")
+                Log.d("Firebase", dataBaru.provinsi + " Berhasil ditambahkan")
+                readData(db)
             }
             .addOnFailureListener {
-                Log.d("Firebase",  it.message.toString()
-                )
+                Log.d("Firebase", it.message.toString())
             }
     }
 
